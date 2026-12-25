@@ -33,13 +33,16 @@
       devShells = forEachSupportedSystem (
         { pkgs, system }:
         let
-          buildToolsVersion = "35.0.0";
+          buildToolsVersion = "36.0.0";
+          ndkVersion = "27.0.12077973";
           androidComposition = pkgs.androidenv.composeAndroidPackages {
             buildToolsVersions = [
               buildToolsVersion
+              "35.0.0"
               "34.0.0"
             ];
             platformVersions = [
+              "36"
               "35"
               "34"
             ];
@@ -52,7 +55,7 @@
             includeSystemImages = true;
             systemImageTypes = [ "google_apis_playstore" ];
             includeNDK = true;
-            ndkVersions = [ "27.0.12077973" ];
+            ndkVersions = [ ndkVersion ];
             useGoogleAPIs = true;
             extraLicenses = [
               "android-googletv-license"
@@ -79,7 +82,7 @@
             env = {
               ANDROID_HOME = androidSdkRoot;
               ANDROID_SDK_ROOT = androidSdkRoot;
-              ANDROID_NDK_ROOT = "${androidSdkRoot}/ndk-bundle";
+              ANDROID_NDK_ROOT = "${androidSdkRoot}/ndk/${ndkVersion}";
               JAVA_HOME = pkgs.jdk17.home;
               GRADLE_OPTS = "-Dorg.gradle.project.android.aapt2FromMavenOverride=${androidSdkRoot}/build-tools/${buildToolsVersion}/aapt2";
             };
